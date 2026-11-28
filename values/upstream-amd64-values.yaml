@@ -1,0 +1,5 @@
+# Copyright 2024 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+configConnectionPooler:
+  connection_pooler_image: ghcr.io/cloudnative-pg/pgbouncer:1.26.1@sha256:66ac05a1bdc0a606d131a8d0eff923a164bb9d887b5cc75688946e10ca1bc74f
