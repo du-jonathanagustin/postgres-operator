@@ -77,19 +77,47 @@ components:
     required: true
     only:
       flavor: upstream
+      cluster:
+        architecture: arm64
     import:
       path: common
     charts:
       - name: postgres-operator
         valuesFiles:
           - ./values/upstream-values.yaml
+          - ./values/upstream-arm64-values.yaml
       - name: uds-postgres-config
         valuesFiles:
           - ./values/upstream-config-values.yaml
     images:
       - ghcr.io/zalando/postgres-operator:v2.0.3
       - ghcr.io/zalando/postgres-operator/logical-backup:v2.0.3
-      - ghcr.io/cloudnative-pg/pgbouncer:1.26.1
+      - ghcr.io/cloudnative-pg/pgbouncer:1.26.1@sha256:2df7fa827e3237c17ab1a1bc5278d1a4868ad713ab508b45e2cfcd323e65d748
+      # Docker image that provides PostgreSQL and Patroni bundled together for PostgreSQL HA
+      - ghcr.io/zalando/spilo-18:4.1-p2
+      # Container image that provides the postgres-exporter sidecar to create a metrics endpoint
+      - quay.io/prometheuscommunity/postgres-exporter:v0.20.1
+
+  - name: postgres-operator
+    required: true
+    only:
+      flavor: upstream
+      cluster:
+        architecture: amd64
+    import:
+      path: common
+    charts:
+      - name: postgres-operator
+        valuesFiles:
+          - ./values/upstream-values.yaml
+          - ./values/upstream-amd64-values.yaml
+      - name: uds-postgres-config
+        valuesFiles:
+          - ./values/upstream-config-values.yaml
+    images:
+      - ghcr.io/zalando/postgres-operator:v2.0.3
+      - ghcr.io/zalando/postgres-operator/logical-backup:v2.0.3
+      - ghcr.io/cloudnative-pg/pgbouncer:1.26.1@sha256:66ac05a1bdc0a606d131a8d0eff923a164bb9d887b5cc75688946e10ca1bc74f
       # Docker image that provides PostgreSQL and Patroni bundled together for PostgreSQL HA
       - ghcr.io/zalando/spilo-18:4.1-p2
       # Container image that provides the postgres-exporter sidecar to create a metrics endpoint

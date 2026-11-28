@@ -5,8 +5,6 @@ image:
   registry: ghcr.io
   repository: zalando/postgres-operator
   tag: v2.0.3
-configConnectionPooler:
-  connection_pooler_image: "ghcr.io/cloudnative-pg/pgbouncer:1.26.1"
 configLogicalBackup:
   logical_backup_docker_image: "ghcr.io/zalando/postgres-operator/logical-backup:v2.0.3"
 configGeneral:
