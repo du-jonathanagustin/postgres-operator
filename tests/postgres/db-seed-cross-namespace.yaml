@@ -30,7 +30,7 @@ spec:
           command:
             - sh
             - -c
-            - psql -h $DB_HOST -U $DB_USER -d $DB_NAME -a -f /seed.sql
+            - exec psql -X -w -v ON_ERROR_STOP=1 -h "$DB_HOST" -U "$DB_USER" -d "$DB_NAME" -a -f /seed.sql
           env:
             - name: DB_USER
               valueFrom:
